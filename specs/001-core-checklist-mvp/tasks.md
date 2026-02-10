@@ -17,12 +17,12 @@
 
 **Purpose**: Scaffold Vite + React + TypeScript project with all dependencies
 
-- [ ] T001 Initialize Vite project with react-ts template at repository root using `npm create vite@latest . -- --template react-ts`
-- [ ] T002 Install runtime dependency: `npm install vite-plugin-pwa`
-- [ ] T003 Install dev dependencies: `npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom`
-- [ ] T004 Configure vite.config.ts with VitePWA plugin (registerType: autoUpdate, workbox globPatterns, manifest with app name "Dog Relocator" and icons)
-- [ ] T005 Update tsconfig.json to enforce strict: true and set target: ES2020, module: ESNext per constitution
-- [ ] T006 [P] Create directory structure: src/components/, src/data/, src/hooks/, src/types/, public/
+- [X] T001 Initialize Vite project with react-ts template at repository root using `npm create vite@latest . -- --template react-ts`
+- [X] T002 Install runtime dependency: `npm install vite-plugin-pwa`
+- [X] T003 Install dev dependencies: `npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom`
+- [X] T004 Configure vite.config.ts with VitePWA plugin (registerType: autoUpdate, workbox globPatterns, manifest with app name "Dog Relocator" and icons)
+- [X] T005 Update tsconfig.json to enforce strict: true and set target: ES2020, module: ESNext per constitution
+- [X] T006 [P] Create directory structure: src/components/, src/data/, src/hooks/, src/types/, public/
 
 **Checkpoint**: `npm run dev` starts without errors, empty app loads at localhost:5173
 
@@ -34,12 +34,12 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Define all shared TypeScript types in src/types/index.ts — copy types from contracts/checklist-data.ts: ChecklistPhase, PhaseInfo, ChecklistStep, EligibilityAnswers (AgeCategory, YesNoUnsure, WeightCategory, EligibilityResult), UserState, DEFAULT_USER_STATE, LOCAL_STORAGE_KEY, StepStatus, StepWithDeadline
-- [ ] T008 [P] Create static checklist data in src/data/checklist.ts — define PHASES array (6 phases with id, label, timeframe) and CHECKLIST_STEPS array (all 12 steps with id, order, phase, title, summary, daysBeforeTravel, relativeTimeframe, guidance text, sourceUrl, sourceAuthority) using research.md as the source for content and URLs
-- [ ] T009 [P] Create breed data in src/data/breeds.ts — export RESTRICTED_BREEDS array (9 Israeli dangerous breeds: Pit Bull Terrier, American Staffordshire Bull Terrier, Staffordshire Bull Terrier, Bull Terrier, Rottweiler, Dogo Argentino, Fila Brasileiro, Japanese Tosa, American Bully) and BRACHYCEPHALIC_BREEDS array (Pug, Boxer, English Bulldog, French Bulldog, Shih Tzu, Boston Terrier, Pekingese, Shar-Pei, Chow Chow)
-- [ ] T010 [P] Implement useChecklistState hook in src/hooks/useChecklistState.ts — reads UserState from localStorage on mount (falls back to DEFAULT_USER_STATE if missing/corrupt), exposes: state, toggleStep(stepId), setTravelDate(date), setEligibility(answers), resetAll() — writes to localStorage on every mutation
-- [ ] T011 [P] Create global styles in src/index.css — mobile-first CSS reset, base typography, CSS custom properties for colors (overdue: red, upcoming: amber, future: neutral, completed: green)
-- [ ] T012 Create App.tsx shell — uses useChecklistState hook, conditionally renders EligibilityCheck (if state.eligibility is null) or ChecklistView (if eligibility completed and not blocked), passes state and handlers as props
+- [X] T007 Define all shared TypeScript types in src/types/index.ts — copy types from contracts/checklist-data.ts: ChecklistPhase, PhaseInfo, ChecklistStep, EligibilityAnswers (AgeCategory, YesNoUnsure, WeightCategory, EligibilityResult), UserState, DEFAULT_USER_STATE, LOCAL_STORAGE_KEY, StepStatus, StepWithDeadline
+- [X] T008 [P] Create static checklist data in src/data/checklist.ts — define PHASES array (6 phases with id, label, timeframe) and CHECKLIST_STEPS array (all 12 steps with id, order, phase, title, summary, daysBeforeTravel, relativeTimeframe, guidance text, sourceUrl, sourceAuthority) using research.md as the source for content and URLs
+- [X] T009 [P] Create breed data in src/data/breeds.ts — export RESTRICTED_BREEDS array (9 Israeli dangerous breeds: Pit Bull Terrier, American Staffordshire Bull Terrier, Staffordshire Bull Terrier, Bull Terrier, Rottweiler, Dogo Argentino, Fila Brasileiro, Japanese Tosa, American Bully) and BRACHYCEPHALIC_BREEDS array (Pug, Boxer, English Bulldog, French Bulldog, Shih Tzu, Boston Terrier, Pekingese, Shar-Pei, Chow Chow)
+- [X] T010 [P] Implement useChecklistState hook in src/hooks/useChecklistState.ts — reads UserState from localStorage on mount (falls back to DEFAULT_USER_STATE if missing/corrupt), exposes: state, toggleStep(stepId), setTravelDate(date), setEligibility(answers), resetAll() — writes to localStorage on every mutation
+- [X] T011 [P] Create global styles in src/index.css — mobile-first CSS reset, base typography, CSS custom properties for colors (overdue: red, upcoming: amber, future: neutral, completed: green)
+- [X] T012 Create App.tsx shell — uses useChecklistState hook, conditionally renders EligibilityCheck (if state.eligibility is null) or ChecklistView (if eligibility completed and not blocked), passes state and handlers as props
 
 **Checkpoint**: App compiles, shows empty shell, localStorage read/write works
 
@@ -53,9 +53,9 @@
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Implement EligibilityCheck component in src/components/EligibilityCheck.tsx — renders 3 sequential questions: (1) age category radio (under 6 months / 6+ months), (2) brachycephalic radio (yes/no/not sure) with conditional weight question (under 9kg / 9kg+) if yes, (3) restricted breed radio (yes/no/not sure) with collapsible list of 9 breeds for reference. Computes EligibilityResult per data-model rules. On submit: calls setEligibility(answers) prop. If blocked: shows blocker message with CDC source link. If warnings: shows warning banners with proceed button. If eligible: auto-proceeds.
-- [ ] T014 [US1] Style EligibilityCheck in src/components/EligibilityCheck.module.css — mobile-first layout, clear radio button groups, blocker message styled as red alert box, warning messages as amber alert boxes, prominent proceed/blocked action area
-- [ ] T015 [US1] Wire EligibilityCheck into App.tsx — pass setEligibility handler, render when state.eligibility is null, skip (show checklist) when eligibility already saved
+- [X] T013 [US1] Implement EligibilityCheck component in src/components/EligibilityCheck.tsx — renders 3 sequential questions: (1) age category radio (under 6 months / 6+ months), (2) brachycephalic radio (yes/no/not sure) with conditional weight question (under 9kg / 9kg+) if yes, (3) restricted breed radio (yes/no/not sure) with collapsible list of 9 breeds for reference. Computes EligibilityResult per data-model rules. On submit: calls setEligibility(answers) prop. If blocked: shows blocker message with CDC source link. If warnings: shows warning banners with proceed button. If eligible: auto-proceeds.
+- [X] T014 [US1] Style EligibilityCheck in src/components/EligibilityCheck.module.css — mobile-first layout, clear radio button groups, blocker message styled as red alert box, warning messages as amber alert boxes, prominent proceed/blocked action area
+- [X] T015 [US1] Wire EligibilityCheck into App.tsx — pass setEligibility handler, render when state.eligibility is null, skip (show checklist) when eligibility already saved
 
 **Checkpoint**: US1 independently functional — new user sees questionnaire, eligible dog proceeds to empty checklist area, under-6-month dog sees blocker, brachycephalic/restricted breeds see warnings
 
@@ -69,13 +69,13 @@
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Implement ProgressBar component in src/components/ProgressBar.tsx — accepts completedCount and totalCount props, renders a visual progress bar with "X of Y steps complete" text
-- [ ] T017 [US2] Style ProgressBar in src/components/ProgressBar.module.css — horizontal bar, filled portion uses completion color, mobile-friendly height
-- [ ] T018 [P] [US2] Implement ChecklistItem component in src/components/ChecklistItem.tsx — renders a single step with: checkbox (calls toggleStep on click), title, summary text, relative timeframe badge. Accepts step data, isCompleted, and onToggle props. No expand/detail yet (US4).
-- [ ] T019 [P] [US2] Style ChecklistItem in src/components/ChecklistItem.module.css — checkbox with visual completed state (strikethrough or dimmed title), timeframe badge, mobile touch-friendly tap targets (min 44px)
-- [ ] T020 [US2] Implement ChecklistView component in src/components/ChecklistView.tsx — maps PHASES array, for each phase renders a section header (phase label + timeframe) then filters and renders ChecklistItem for each step in that phase. Includes ProgressBar at top. Includes reset button that calls resetAll() with window.confirm() dialog.
-- [ ] T021 [US2] Style ChecklistView in src/components/ChecklistView.module.css — phase section headers with visual separation, scrollable list, reset button at bottom, mobile-first single-column layout
-- [ ] T022 [US2] Wire ChecklistView into App.tsx — pass checklist state (completedSteps, toggleStep, resetAll), render when eligibility is completed and not blocked
+- [X] T016 [US2] Implement ProgressBar component in src/components/ProgressBar.tsx — accepts completedCount and totalCount props, renders a visual progress bar with "X of Y steps complete" text
+- [X] T017 [US2] Style ProgressBar in src/components/ProgressBar.module.css — horizontal bar, filled portion uses completion color, mobile-friendly height
+- [X] T018 [P] [US2] Implement ChecklistItem component in src/components/ChecklistItem.tsx — renders a single step with: checkbox (calls toggleStep on click), title, summary text, relative timeframe badge. Accepts step data, isCompleted, and onToggle props. No expand/detail yet (US4).
+- [X] T019 [P] [US2] Style ChecklistItem in src/components/ChecklistItem.module.css — checkbox with visual completed state (strikethrough or dimmed title), timeframe badge, mobile touch-friendly tap targets (min 44px)
+- [X] T020 [US2] Implement ChecklistView component in src/components/ChecklistView.tsx — maps PHASES array, for each phase renders a section header (phase label + timeframe) then filters and renders ChecklistItem for each step in that phase. Includes ProgressBar at top. Includes reset button that calls resetAll() with window.confirm() dialog.
+- [X] T021 [US2] Style ChecklistView in src/components/ChecklistView.module.css — phase section headers with visual separation, scrollable list, reset button at bottom, mobile-first single-column layout
+- [X] T022 [US2] Wire ChecklistView into App.tsx — pass checklist state (completedSteps, toggleStep, resetAll), render when eligibility is completed and not blocked
 
 **Checkpoint**: US2 independently functional — full checklist visible, items checkable, progress bar updates, progress persists across reload, reset works with confirmation
 
@@ -89,12 +89,12 @@
 
 ### Implementation for User Story 3
 
-- [ ] T023 [US3] Implement useTravelDate hook in src/hooks/useTravelDate.ts — accepts travelDate (string|null) and checklist steps, returns StepWithDeadline[] array. For each step: calculates deadline = travelDate - daysBeforeTravel (or + abs for negative values). Computes status: overdue (past + uncompleted), upcoming (within 14 days + uncompleted), future (else). Also returns tooSoonSteps: uncompleted steps whose deadline has already passed.
-- [ ] T024 [US3] Implement TravelDatePicker component in src/components/TravelDatePicker.tsx — renders a date input (type="date") with label "Planned travel date". On change calls setTravelDate prop. Shows clear button when date is set. If tooSoonSteps is non-empty, renders a warning banner listing which steps cannot be completed in time.
-- [ ] T025 [US3] Style TravelDatePicker in src/components/TravelDatePicker.module.css — date input with clear button, warning banner styled as amber alert, mobile-friendly
-- [ ] T026 [US3] Update ChecklistItem in src/components/ChecklistItem.tsx — accept optional deadline (Date|null) and status (StepStatus) props. When deadline is set: show formatted date instead of relative timeframe. Apply status-based CSS class (overdue: red, upcoming: amber, future: default).
-- [ ] T027 [US3] Update ChecklistItem.module.css — add overdue, upcoming, and no-date status color classes
-- [ ] T028 [US3] Integrate TravelDatePicker and deadline display into ChecklistView — add TravelDatePicker below ProgressBar, use useTravelDate hook to compute deadlines, pass deadline/status to each ChecklistItem
+- [X] T023 [US3] Implement useTravelDate hook in src/hooks/useTravelDate.ts — accepts travelDate (string|null) and checklist steps, returns StepWithDeadline[] array. For each step: calculates deadline = travelDate - daysBeforeTravel (or + abs for negative values). Computes status: overdue (past + uncompleted), upcoming (within 14 days + uncompleted), future (else). Also returns tooSoonSteps: uncompleted steps whose deadline has already passed.
+- [X] T024 [US3] Implement TravelDatePicker component in src/components/TravelDatePicker.tsx — renders a date input (type="date") with label "Planned travel date". On change calls setTravelDate prop. Shows clear button when date is set. If tooSoonSteps is non-empty, renders a warning banner listing which steps cannot be completed in time.
+- [X] T025 [US3] Style TravelDatePicker in src/components/TravelDatePicker.module.css — date input with clear button, warning banner styled as amber alert, mobile-friendly
+- [X] T026 [US3] Update ChecklistItem in src/components/ChecklistItem.tsx — accept optional deadline (Date|null) and status (StepStatus) props. When deadline is set: show formatted date instead of relative timeframe. Apply status-based CSS class (overdue: red, upcoming: amber, future: default).
+- [X] T027 [US3] Update ChecklistItem.module.css — add overdue, upcoming, and no-date status color classes
+- [X] T028 [US3] Integrate TravelDatePicker and deadline display into ChecklistView — add TravelDatePicker below ProgressBar, use useTravelDate hook to compute deadlines, pass deadline/status to each ChecklistItem
 
 **Checkpoint**: US3 independently functional — date picker works, deadlines calculated and displayed, overdue/upcoming coloring applied, too-soon warning shown, date change recalculates instantly
 
@@ -108,10 +108,10 @@
 
 ### Implementation for User Story 4
 
-- [ ] T029 [US4] Implement StepDetail component in src/components/StepDetail.tsx — renders expanded guidance for a step: guidance text (plain text with paragraphs), source authority name, source URL as external link (target="_blank" rel="noopener noreferrer"). Accepts a ChecklistStep prop.
-- [ ] T030 [US4] Style StepDetail in src/components/StepDetail.module.css — indented below the checklist item, distinct background, source link styled as button/pill, readable paragraph text
-- [ ] T031 [US4] Update ChecklistItem in src/components/ChecklistItem.tsx — add expand/collapse toggle (tap on title area, not checkbox). Track local isExpanded state. When expanded, render StepDetail below the item summary.
-- [ ] T032 [US4] Update ChecklistItem.module.css — add expanded state styles, expand/collapse chevron indicator, smooth transition
+- [X] T029 [US4] Implement StepDetail component in src/components/StepDetail.tsx — renders expanded guidance for a step: guidance text (plain text with paragraphs), source authority name, source URL as external link (target="_blank" rel="noopener noreferrer"). Accepts a ChecklistStep prop.
+- [X] T030 [US4] Style StepDetail in src/components/StepDetail.module.css — indented below the checklist item, distinct background, source link styled as button/pill, readable paragraph text
+- [X] T031 [US4] Update ChecklistItem in src/components/ChecklistItem.tsx — add expand/collapse toggle (tap on title area, not checkbox). Track local isExpanded state. When expanded, render StepDetail below the item summary.
+- [X] T032 [US4] Update ChecklistItem.module.css — add expanded state styles, expand/collapse chevron indicator, smooth transition
 
 **Checkpoint**: US4 independently functional — items expand on tap, guidance text readable, source links work, collapse on second tap
 
@@ -121,11 +121,11 @@
 
 **Purpose**: PWA assets, offline verification, final quality pass
 
-- [ ] T033 [P] Add PWA icons to public/ — create pwa-192x192.png and pwa-512x512.png (simple dog/paw icon or placeholder)
-- [ ] T034 [P] Add favicon.ico and apple-touch-icon to public/ and reference in index.html
-- [ ] T035 Verify offline mode — run `npm run build && npm run preview`, open in browser, go to DevTools Network → Offline, confirm app loads and all content accessible
-- [ ] T036 Run quickstart.md validation checklist — verify all 5 items pass
-- [ ] T037 Final TypeScript strict compliance check — run `npx tsc --noEmit` and fix any errors
+- [X] T033 [P] Add PWA icons to public/ — create pwa-192x192.png and pwa-512x512.png (simple dog/paw icon or placeholder)
+- [X] T034 [P] Add favicon.ico and apple-touch-icon to public/ and reference in index.html
+- [X] T035 Verify offline mode — run `npm run build && npm run preview`, open in browser, go to DevTools Network → Offline, confirm app loads and all content accessible
+- [X] T036 Run quickstart.md validation checklist — verify all 5 items pass
+- [X] T037 Final TypeScript strict compliance check — run `npx tsc --noEmit` and fix any errors
 
 ---
 

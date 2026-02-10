@@ -1,0 +1,108 @@
+.item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: background-color 0.15s;
+  overflow: hidden;
+}
+
+.item.overdue {
+  border-left: 3px solid var(--color-overdue);
+}
+
+.item.upcoming {
+  border-left: 3px solid var(--color-upcoming);
+}
+
+.item.completed {
+  background-color: var(--color-completed-bg);
+  border-left: 3px solid var(--color-completed);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  min-height: 44px;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-completed);
+  cursor: pointer;
+}
+
+.expandArea {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.titleDone {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.summary {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.timeframe {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 2px;
+  color: var(--color-future);
+}
+
+.timeframe.overdue {
+  color: var(--color-overdue);
+  font-weight: 700;
+}
+
+.timeframe.upcoming {
+  color: var(--color-upcoming);
+  font-weight: 700;
+}
+
+.timeframe.completed {
+  color: var(--color-completed);
+}
+
+.chevron {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
