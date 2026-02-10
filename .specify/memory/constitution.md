@@ -1,50 +1,99 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  Sync Impact Report
+  ==================
+  Version change: N/A → 1.0.0 (initial ratification)
+  Modified principles: N/A (first version)
+  Added sections:
+    - Core Principles (3): User-First Simplicity, Data Accuracy,
+      Incremental Delivery
+    - Technology Constraints
+    - Development Workflow
+    - Governance
+  Removed sections: N/A
+  Templates requiring updates:
+    - .specify/templates/plan-template.md ✅ no changes needed
+    - .specify/templates/spec-template.md ✅ no changes needed
+    - .specify/templates/tasks-template.md ✅ no changes needed
+    - .specify/templates/commands/*.md ✅ no command files exist
+  Follow-up TODOs: None
+-->
+
+# Dog Relocator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. User-First Simplicity
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Relocating a dog internationally is stressful. The app MUST reduce
+that stress, never add to it.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Every screen MUST guide the user toward a clear next action.
+- Checklists are the core UX pattern. Avoid modal complexity,
+  multi-step wizards, or deeply nested navigation.
+- Copy MUST be plain language — no legal jargon or bureaucratic
+  phrasing without an accompanying plain-English explanation.
+- Features that do not directly help a user complete their
+  relocation checklist MUST be deferred or removed.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Data Accuracy
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+This app advises people on a regulated process involving live
+animals. Incorrect guidance can result in denied boarding, rejected
+entry, quarantine, or harm to the dog.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- All regulatory information (USDA import requirements, Israeli
+  veterinary export rules, airline pet policies) MUST cite a
+  verifiable source.
+- The app MUST clearly distinguish between general guidance and
+  requirements that vary by airline, dog breed, or season.
+- When requirements are uncertain or frequently changing, the app
+  MUST direct users to the authoritative source rather than present
+  potentially stale information as fact.
+- Checklist items involving regulatory deadlines (e.g., rabies
+  titer test timing, health certificate windows) MUST include the
+  specific timeframe and a link to the source.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Incremental Delivery
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Features MUST be delivered as small, independently functional
+  increments. Each checklist section MUST provide value even if
+  other sections are incomplete.
+- A working MVP is one complete checklist flow — from first vet
+  visit to arrival in the US — even if it covers only the most
+  common scenario (single dog, direct flight, standard breed).
+- New features MUST NOT break existing working checklist flows.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Technology Constraints
+
+- **Language**: TypeScript (strict mode)
+- **Frontend**: React
+- **Styling**: Decision deferred to planning phase
+- **Testing**: Flexible — tests are encouraged but not mandated
+  before implementation. Testing strategy is decided per feature.
+- All dependencies MUST be justified. Do not add libraries for
+  functionality achievable with a few lines of code.
+
+## Development Workflow
+
+- Specification-first: features begin with a spec
+  (`/speckit.specify`) before any code is written.
+- Commit after each logical unit of work. Prefer small, focused
+  commits over large batch commits.
+- Code MUST compile and pass any existing tests before being
+  committed.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes ad-hoc decisions. When a practice
+  conflicts with a principle above, the principle wins.
+- Amendments require:
+  1. A written description of the change and its rationale.
+  2. An update to this file with an incremented version number.
+  3. A review of dependent templates for consistency
+     (plan, spec, tasks).
+- Version follows semantic versioning:
+  - MAJOR: Principle removed or fundamentally redefined.
+  - MINOR: New principle or section added, or material expansion.
+  - PATCH: Clarifications, wording fixes, non-semantic refinements.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-10
