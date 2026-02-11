@@ -88,6 +88,25 @@
   margin-top: 8px;
 }
 
+.blocker .clearBtn {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background-color: var(--color-overdue);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.blocker .clearBtn:hover {
+  opacity: 0.9;
+  background-color: var(--color-overdue);
+}
+
 .warnings {
   background-color: var(--color-upcoming-bg);
   border: 1px solid var(--color-upcoming);
@@ -108,18 +127,46 @@
 }
 
 .proceedBtn {
-  margin-top: 8px;
-  padding: 10px 20px;
+  width: 100%;
+  padding: 12px 24px;
   background-color: var(--color-upcoming);
   color: #fff;
-  border-radius: 6px;
+  border: none;
+  border-radius: 8px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.proceedBtn:hover {
+  opacity: 0.9;
+}
+
+.warningActions .clearBtn {
+  width: 100%;
+  padding: 12px 24px;
+  color: var(--color-upcoming);
+  border: 2px solid var(--color-upcoming);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.warningActions .clearBtn:hover {
+  background-color: var(--color-upcoming-bg);
+}
+
+.formActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .submitBtn {
   width: 100%;
-  margin-top: 8px;
   padding: 12px 24px;
   background-color: var(--color-primary);
   color: #fff;
@@ -131,4 +178,24 @@
 .submitBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.warningActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.clearBtn {
+  padding: 8px 16px;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.clearBtn:hover {
+  background-color: var(--color-border);
 }

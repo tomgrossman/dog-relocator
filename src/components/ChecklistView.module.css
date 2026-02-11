@@ -67,3 +67,9 @@
 .resetBtn:hover {
   background-color: var(--color-overdue-bg);
 }
+
+.resetHint {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
