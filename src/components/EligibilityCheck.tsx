@@ -57,6 +57,15 @@ export function EligibilityCheck({ onSubmit }: EligibilityCheckProps) {
     (isBrachycephalic !== "yes" || weightCategory !== null) &&
     isRestrictedBreed !== null;
 
+  function handleClear() {
+    setAgeCategory(null);
+    setIsBrachycephalic(null);
+    setWeightCategory(null);
+    setIsRestrictedBreed(null);
+    setShowBreedList(false);
+    setPreview(null);
+  }
+
   function handleCheck() {
     if (!canSubmit || ageCategory === null || isBrachycephalic === null || isRestrictedBreed === null) return;
     const eligibility = computeEligibility(ageCategory, isBrachycephalic, weightCategory, isRestrictedBreed);
@@ -240,6 +249,9 @@ export function EligibilityCheck({ onSubmit }: EligibilityCheckProps) {
           >
             Learn more at CDC.gov
           </a>
+          <button className={styles.clearBtn} onClick={handleClear}>
+            Clear &amp; Start Over
+          </button>
         </div>
       )}
 
@@ -251,20 +263,32 @@ export function EligibilityCheck({ onSubmit }: EligibilityCheckProps) {
               {w}
             </p>
           ))}
-          <button className={styles.proceedBtn} onClick={handleProceed}>
-            I understand, proceed to checklist
-          </button>
+          <div className={styles.warningActions}>
+            <button className={styles.proceedBtn} onClick={handleProceed}>
+              I understand, proceed to checklist
+            </button>
+            <button className={styles.clearBtn} onClick={handleClear}>
+              Clear &amp; Start Over
+            </button>
+          </div>
         </div>
       )}
 
       {!preview && (
-        <button
-          className={styles.submitBtn}
-          disabled={!canSubmit}
-          onClick={handleCheck}
-        >
-          Check Eligibility
-        </button>
+        <div className={styles.formActions}>
+          <button
+            className={styles.submitBtn}
+            disabled={!canSubmit}
+            onClick={handleCheck}
+          >
+            Check Eligibility
+          </button>
+          {(ageCategory !== null || isBrachycephalic !== null || isRestrictedBreed !== null) && (
+            <button className={styles.clearBtn} onClick={handleClear}>
+              Clear Form
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

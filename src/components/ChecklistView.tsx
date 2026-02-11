@@ -87,8 +87,9 @@ export function ChecklistView({
 
       <div className={styles.resetArea}>
         <button className={styles.resetBtn} onClick={handleReset}>
-          Reset All Progress
+          Start Over
         </button>
+        <p className={styles.resetHint}>Clears all progress and returns to eligibility check</p>
       </div>
     </div>
   );
